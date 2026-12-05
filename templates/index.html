@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PROJECT ECHO — Your Organization's Intelligent Memory</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="app-header">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">E</div>
+        <div>
+          <h1>PROJECT ECHO</h1>
+          <p class="subtitle">Your Organization's Intelligent Memory.</p>
+        </div>
+      </div>
+      <div class="status-pill" id="ollamaStatus" title="Local Ollama connection status">
+        <span class="status-dot"></span>
+        <span id="ollamaStatusText">Checking AI...</span>
+      </div>
+    </header>
+
+    <main class="dashboard-grid">
+      <!-- Section 1: Document Library -->
+      <section class="card library-section" aria-labelledby="libraryHeading">
+        <div class="card-header">
+          <div>
+            <h2 id="libraryHeading">Document Library</h2>
+            <p class="card-subtitle">Upload PDF or TXT files to build searchable memory.</p>
+          </div>
+          <div class="upload-controls">
+            <input
+              type="file"
+              id="fileInput"
+              accept=".pdf,.txt"
+              hidden
+            />
+            <button type="button" class="btn btn-primary" id="uploadBtn">
+              Upload Document
+            </button>
+          </div>
+        </div>
+
+        <div id="uploadFeedback" class="feedback-banner hidden" role="status"></div>
+
+        <div class="document-list-wrapper">
+          <ul id="documentList" class="document-list" aria-live="polite"></ul>
+          <div id="emptyLibraryState" class="empty-state">
+            <p>No documents uploaded yet.</p>
+            <span>Upload a PDF or TXT file to begin asking questions.</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 2: Ask Echo -->
+      <section class="card chat-section" aria-labelledby="chatHeading">
+        <div class="card-header">
+          <div>
+            <h2 id="chatHeading">Ask Echo</h2>
+            <p class="card-subtitle">Ask questions grounded in your uploaded documents.</p>
+          </div>
+        </div>
+
+        <div id="chatMessages" class="chat-messages" aria-live="polite">
+          <div class="message message-assistant">
+            <div class="message-label">Echo</div>
+            <div class="message-bubble">
+              Upload your organization's PDF or TXT documents on the left, then ask me anything about their contents. I only answer from your uploaded files and cite the document name and page number.
+            </div>
+          </div>
+        </div>
+
+        <form id="askForm" class="chat-input-form">
+          <input
+            type="text"
+            id="questionInput"
+            class="chat-input"
+            placeholder="Ask a question about your uploaded documents..."
+            autocomplete="off"
+            required
+          />
+          <button type="submit" class="btn btn-primary" id="sendBtn">
+            Send
+          </button>
+        </form>
+      </section>
+    </main>
+  </div>
+
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
